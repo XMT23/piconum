@@ -1,0 +1,24 @@
+[project]
+name = "piconum"
+version = "0.1.0"
+description = "A modular, readable and easy to use library for numerical methods"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "XMT23", email = "martintapiaxavier@gmail.com" }
+]
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/XMT23/piconum"
+Issues = "https://github.com/XMT23/piconum/issues"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
