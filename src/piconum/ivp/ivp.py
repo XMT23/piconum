@@ -4,12 +4,12 @@ import numpy as np
 
 
 class IVP:
-    def __init__(self, f, vars, t0, y0, **params) -> None:
+    def __init__(self, f, fvars, *, t0=0.0, y0=0.0, **params) -> None:
         self.f: Callable = f
         self.t0: float = t0
         self.y0: np.ndarray = np.atleast_1d(y0)
 
-        self._var_names: np.ndarray = np.array(vars)
+        self._var_names: np.ndarray = np.array(fvars)
 
         if len(self.y0) != len(self._var_names):
             raise ValueError(

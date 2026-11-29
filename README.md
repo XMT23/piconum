@@ -141,8 +141,8 @@ import numpy as np
 
 p = interpolation_poly(np.sin, [-1.0, 0.0, 1.0, 2.0])
 
-print(p)        # → -0.1782x^3 + 0.0076x^2 + 0.8719x
-print(p(0.5))   # → 0.4769...
+print(p)  # → -0.1782x^3 + 0.0076x^2 + 0.8719x
+print(p(0.5))  # → 0.4769...
 ```
 
 The polynomial is solved internally via Gaussian elimination.
