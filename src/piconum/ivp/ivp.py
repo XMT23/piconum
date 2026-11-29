@@ -4,7 +4,9 @@ import numpy as np
 
 
 class IVP:
-    def __init__(self, f, fvars, *, t0=0.0, y0=0.0, **params) -> None:
+    def __init__(
+        self, f, fvars, *, t0=0.0, y0: float | list[float] = 0.0, **params
+    ) -> None:
         self.f: Callable = f
         self.t0: float = t0
         self.y0: np.ndarray = np.atleast_1d(y0)
