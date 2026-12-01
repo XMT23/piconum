@@ -1,55 +1,19 @@
-# numlib
+# Piconum
 
-A Python library implementing numerical methods for integration, interpolation,
-and solving initial value problems (IVPs).
-Developed as part of the *Numerical and Probabilistic Methods*
-course at the Universitat Autònoma de Barcelona (UAB),
-within the degree in Computational Mathematics and Data Analysis.
+A numerical method's library focusing on readability and ease of use.
 
-The library aims to be modular, readable, and easy to use. Each module is self-contained and exposes
-a clean interface.
+Piconum is built on the idea that translating math from the whiteboard to code
+should be straightforward. It does not aim to be the fastest library, nor to be
+used in safety-critical software. Instead, it aims to offer a clear interface for
+the math you are trying to do.
 
----
-
-## Structure
-
-```
-.
-├── main.py
-└── numlib/
-    ├── integration/
-    │   ├── functions.py               # Example functions and epsilon presets
-    │   ├── integrator.py              # Integration methods
-    │   └── integration_benchmarks.py  # Convergence and comparision utilities
-    ├── interpolation/
-    │   └── interpolation.py           # Polynomial interpolation (Lagrange Polynomials) via Gaussian elimination
-    └── ivp/
-        ├── ivp.py                     # IVP problem definition class
-        └── solver.py                  # All IVP solvers
-```
-
-**`numlib/ivp`** — Defines the `IVP` class for specifying ODE systems and
-    implements 8 solvers ranging from Euler to a predictor-corrector scheme.
-    All solvers are Python generators, which allows step-by-step iteration
-    and dynamic step size control via `.send()`.
-
-**`numlib/interpolation`** — Polynomial interpolation from a function and a set of nodes.
-    The system is solved using a custom Gaussian elimination implementation.
-    The result is an `InterpolationPoly` object that is callable and human-readable.
-
-**`numlib/integration`** — Numerical integration using Trapezoidal and Simpson,
-    with utilities to generate convergence tables across increasing subdivisions.
+> **NOTE**: Piconum is early in development, so breaking API changes are to be expected.
+> Suggestions are very welcome: feel free to open an issue on Github.
 
 ---
-
-## Installation and requirements
-
-It is recommended to create a virtual environment before installing dependencies:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate      # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install piconum
 ```
 
 ---
@@ -62,11 +26,11 @@ Define the system using the `IVP` class.
 Variables and parameters are accessed by name inside the function:
 
 ```python
-from numlib.ivp import IVP, rk4
+from piconum.ivp import IVP, rk4
 
 system = IVP(
     f=lambda t, v, p: -v.y,
-    vars=["y"],
+    fvars=["y"],
     t0=0.0,
     y0=1.0,
 )
@@ -80,7 +44,7 @@ Parameters can be passed as keyword arguments and accessed via `p` inside the fu
 ```python
 system = IVP(
     f=lambda t, v, p: p.r * v.y * (1 - v.y / p.K),
-    vars=["y"],
+    fvars=["y"],
     t0=0.0,
     y0=1.0,
     r=1.0,
@@ -95,7 +59,7 @@ Just provide a list of variable names and initial values:
 # Harmonic oscillator: x'' + x = 0  →  x' = vx, vx' = -x
 system = IVP(
     f=lambda t, v, p: [v.vx, -v.x],
-    vars=["x", "vx"],
+    fvars=["x", "vx"],
     t0=0.0,
     y0=[1.0, 0.0],
 )
@@ -110,9 +74,9 @@ You can send a new value of `h` at any step.
 This might be useful for changing at runtime the stepsize.
 
 ```python
-from numlib.ivp import IVP, rk4
+from piconum.ivp import IVP, rk4
 
-system = IVP(f=lambda t, v, p: -v.y, vars=["y"], t0=0.0, y0=1.0)
+system = IVP(f=lambda t, v, p: -v.y, fvars=["y"], t0=0.0, y0=1.0)
 
 gen = rk4(system, tf=5.0, h=0.1)
 t, y = next(gen)
@@ -136,7 +100,7 @@ Pass any callable and a list of interpolation nodes.
 The result is an object you can call directly or print:
 
 ```python
-from numlib.interpolation import interpolation_poly
+from piconum.interpolation import interpolation_poly
 import numpy as np
 
 p = interpolation_poly(np.sin, [-1.0, 0.0, 1.0, 2.0])
@@ -152,7 +116,7 @@ The polynomial is solved internally via Gaussian elimination.
 ### Numerical integration
 
 ```python
-from numlib.integration import simpson_composite
+from piconum.integration import simpson_composite
 
 result = simpson_composite(lambda x: np.exp(-(x**2)), a=0.0, b=2.0, n=100)
 print(result)  # → 0.8821...
@@ -162,7 +126,7 @@ print(result)  # → 0.8821...
 
 ## Implemented methods
 
-### IVP Solvers (`numlib/ivp`)
+### IVP Solvers
 
 | Method | Type | Order | Notes |
 |--------|------|-------|-------|
@@ -175,7 +139,7 @@ print(result)  # → 0.8821...
 | `am` | Multi-step | 4 | Adams-Moulton (implicit) |
 | `pc` | Multi-step | 4 | Predictor-corrector (AB4 + AM) |
 
-### Integration methods (`numlib/integration`)
+### Integration methods
 
 | Method | Type |
 |--------|------|
@@ -184,7 +148,7 @@ print(result)  # → 0.8821...
 | `simpson_simple` | Simple rule |
 | `simpson_composite` | Composite rule |
 
-### Interpolation (`numlib/interpolation`)
+### Interpolation
 
 | Function | Description |
 |----------|-------------|
